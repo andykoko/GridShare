@@ -1,0 +1,94 @@
+# Binaries and compiled files
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+gridshare
+gridshare.exe
+
+# Go workspace
+go.work
+go.work.sum
+
+# Node.js
+node_modules/
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+.npmrc
+.pnpm-debug.log
+
+# Build outputs
+dist/
+build/
+.vite/
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+secrets/
+*.pem
+*.key
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+*.coverage
+.nyc_output/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Rust/Cargo (for future desktop client)
+target/
+Cargo.lock
+
+# Tauri (for future desktop client)
+src-tauri/gen/
+
+# Docker
+docker-compose.override.yml
+
+# CI/CD artifacts
+.github/artifacts/
+
+# Misc
+*.md5
+*.sha1
+*.sha256

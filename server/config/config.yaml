@@ -1,0 +1,64 @@
+# GridShare Server Configuration
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+  mode: "debug"  # debug or release
+
+database:
+  host: "localhost"
+  port: 5432
+  user: "gridshare"
+  password: "changeme"
+  name: "gridshare"
+  sslmode: "disable"
+
+redis:
+  host: "localhost"
+  port: 6379
+  password: "changeme"
+  db: 0
+
+jwt:
+  secret: "your-secret-key-here-change-in-production"
+  access_expiry: "24h"
+  refresh_expiry: "168h"
+
+log:
+  level: "info"
+  format: "json"  # json or text
+  file: "./logs/gridshare.log"
+
+cors:
+  allowed_origins:
+    - "http://localhost:3000"
+    - "http://localhost:5173"
+  allowed_methods:
+    - "GET"
+    - "POST"
+    - "PUT"
+    - "DELETE"
+    - "OPTIONS"
+  allowed_headers:
+    - "Authorization"
+    - "Content-Type"
+
+rate_limit:
+  enabled: true
+  requests_per_minute: 100
+
+docker:
+  host: "unix:///var/run/docker.sock"
+  runtime: "runc"  # runc or runsc (for gVisor)
+
+task:
+  timeout_default: 3600  # seconds
+  max_retries: 3
+
+heartbeat:
+  interval: 30  # seconds
+  timeout: 90    # seconds
+
+points:
+  referral_bonus: 100
+  min_topup: 500

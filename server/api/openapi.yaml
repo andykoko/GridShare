@@ -1,0 +1,699 @@
+openapi: 3.0.3
+info:
+  title: GridShare API
+  description: GridShare Distributed Computing Power Sharing Platform API
+  version: 0.1.0
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local development server
+
+tags:
+  - name: Auth
+    description: Authentication and authorization
+  - name: Nodes
+    description: Node management
+  - name: Tasks
+    description: Task management
+  - name: Points
+    description: Points management
+  - name: Admin
+    description: Admin operations
+
+paths:
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '409':
+          description: User already exists
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login and get JWT tokens
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Invalid credentials
+
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Refresh access token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refresh_token]
+              properties:
+                refresh_token:
+                  type: string
+      responses:
+        '200':
+          description: Token refreshed successfully
+
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Get current user info
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: User info
+
+  /nodes/register:
+    post:
+      tags: [Nodes]
+      summary: Register a new node
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterNodeRequest'
+      responses:
+        '200':
+          description: Node registered successfully
+
+  /nodes:
+    get:
+      tags: [Nodes]
+      summary: List current user's nodes
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Nodes list
+
+  /nodes/{id}:
+    get:
+      tags: [Nodes]
+      summary: Get node details
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Node details
+        '404':
+          description: Node not found
+
+  /nodes/{id}/heartbeat:
+    put:
+      tags: [Nodes]
+      summary: Update node heartbeat
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [resources]
+              properties:
+                resources:
+                  $ref: '#/components/schemas/ResourceInfo'
+                timestamp:
+                  type: string
+                  format: date-time
+      responses:
+        '200':
+          description: Heartbeat received
+
+  /nodes/{id}/status:
+    put:
+      tags: [Nodes]
+      summary: Update node status
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [online, offline, paused, error]
+      responses:
+        '200':
+          description: Status updated
+
+  /nodes/{id}:
+    delete:
+      tags: [Nodes]
+      summary: Delete a node
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Node deleted
+
+  /tasks:
+    post:
+      tags: [Tasks]
+      summary: Submit a new task
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitTaskRequest'
+      responses:
+        '200':
+          description: Task submitted successfully
+    get:
+      tags: [Tasks]
+      summary: List tasks
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, scheduled, running, success, failed, timeout, cancelled]
+        - name: priority
+          in: query
+          schema:
+            type: string
+            enum: [low, normal, high, urgent]
+      responses:
+        '200':
+          description: Tasks list
+
+  /tasks/{id}:
+    get:
+      tags: [Tasks]
+      summary: Get task details
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Task details
+    delete:
+      tags: [Tasks]
+      summary: Delete a task
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Task deleted
+
+  /tasks/{id}/cancel:
+    put:
+      tags: [Tasks]
+      summary: Cancel a task
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Task cancelled
+
+  /tasks/{id}/retry:
+    post:
+      tags: [Tasks]
+      summary: Retry a failed task
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Task retried
+
+  /tasks/{id}/logs:
+    get:
+      tags: [Tasks]
+      summary: Get task logs
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Task logs
+
+  /users/{id}/points:
+    get:
+      tags: [Points]
+      summary: Get user points balance
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Points balance
+
+  /users/{id}/points/history:
+    get:
+      tags: [Points]
+      summary: Get points transaction history
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Points history
+
+  /points/transfer:
+    post:
+      tags: [Points]
+      summary: Transfer points
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [to_user_id, amount]
+              properties:
+                to_user_id:
+                  type: string
+                  format: uuid
+                amount:
+                  type: integer
+                  format: int64
+                  minimum: 1
+      responses:
+        '200':
+          description: Points transferred
+
+  /admin/nodes:
+    get:
+      tags: [Admin]
+      summary: List all nodes (admin)
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: All nodes
+
+  /admin/tasks:
+    get:
+      tags: [Admin]
+      summary: List all tasks (admin)
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: All tasks
+
+  /admin/stats:
+    get:
+      tags: [Admin]
+      summary: Get platform statistics
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Platform stats
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [username, email, password, role]
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 50
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+          maxLength: 50
+        role:
+          type: string
+          enum: [provider, consumer]
+
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+
+    AuthResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+        data:
+          type: object
+          properties:
+            user:
+              $ref: '#/components/schemas/User'
+            access_token:
+              type: string
+            refresh_token:
+              type: string
+            expires_in:
+              type: integer
+        message:
+          type: string
+
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [provider, consumer, admin]
+        points:
+          type: integer
+          format: int64
+        total_earned:
+          type: integer
+          format: int64
+        total_spent:
+          type: integer
+          format: int64
+        status:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    RegisterNodeRequest:
+      type: object
+      required: [name, platform, arch, resources]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        platform:
+          type: string
+          enum: [windows, darwin, linux]
+        arch:
+          type: string
+          enum: [amd64, arm64]
+        version:
+          type: string
+        resources:
+          $ref: '#/components/schemas/ResourceInfo'
+        capabilities:
+          type: array
+          items:
+            type: string
+
+    ResourceInfo:
+      type: object
+      required: [cpu, memory, disk, network]
+      properties:
+        cpu:
+          $ref: '#/components/schemas/CPUResource'
+        gpu:
+          type: array
+          items:
+            $ref: '#/components/schemas/GPUResource'
+        memory:
+          $ref: '#/components/schemas/MemoryResource'
+        disk:
+          $ref: '#/components/schemas/DiskResource'
+        network:
+          $ref: '#/components/schemas/NetworkResource'
+
+    CPUResource:
+      type: object
+      properties:
+        model:
+          type: string
+        cores:
+          type: integer
+        threads:
+          type: integer
+        frequency:
+          type: number
+        usage:
+          type: number
+
+    GPUResource:
+      type: object
+      properties:
+        model:
+          type: string
+        memory:
+          type: integer
+          format: int64
+        cuda:
+          type: string
+        usage:
+          type: number
+
+    MemoryResource:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+        available:
+          type: integer
+          format: int64
+        used:
+          type: integer
+          format: int64
+        usage:
+          type: number
+
+    DiskResource:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int64
+        available:
+          type: integer
+          format: int64
+        usage:
+          type: number
+
+    NetworkResource:
+      type: object
+      properties:
+        download_speed:
+          type: number
+        upload_speed:
+          type: number
+        latency:
+          type: integer
+
+    SubmitTaskRequest:
+      type: object
+      required: [name, docker]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        priority:
+          type: string
+          enum: [low, normal, high, urgent]
+          default: normal
+        docker:
+          $ref: '#/components/schemas/DockerConfig'
+        input_data:
+          type: object
+
+    DockerConfig:
+      type: object
+      required: [image]
+      properties:
+        image:
+          type: string
+        tag:
+          type: string
+          default: latest
+        command:
+          type: array
+          items:
+            type: string
+        args:
+          type: array
+          items:
+            type: string
+        env:
+          type: object
+          additionalProperties:
+            type: string
+        volumes:
+          type: array
+          items:
+            $ref: '#/components/schemas/VolumeMount'
+        resources:
+          $ref: '#/components/schemas/ResourceRequest'
+        timeout:
+          type: integer
+          default: 3600
+        network_mode:
+          type: string
+          enum: [none, bridge]
+          default: none
+
+    VolumeMount:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [bind, volume, tmpfs]
+        source:
+          type: string
+        target:
+          type: string
+        read_only:
+          type: boolean
+          default: false
+
+    ResourceRequest:
+      type: object
+      properties:
+        cpu:
+          type: number
+        memory:
+          type: integer
+          format: int64
+        gpu:
+          type: integer
+        disk:
+          type: integer
+          format: int64

@@ -1,0 +1,36 @@
+{
+  "name": "gridshare",
+  "version": "0.1.0",
+  "description": "Distributed Computing Power Sharing Platform",
+  "private": true,
+  "license": "Apache-2.0",
+  "author": "GridShare Community",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gridshare/gridshare.git"
+  },
+  "workspaces": [
+    "web",
+    "shared/types"
+  ],
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "lint": "pnpm -r lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "clean": "rm -rf node_modules pnpm-lock.yaml && pnpm install",
+    "prepare": "pnpm -r prepare"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "pnpm": {
+    "peerDependencyRules": {
+      "ignoreMissing": [
+        "@types/react",
+        "@types/react-dom"
+      ]
+    }
+  }
+}

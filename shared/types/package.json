@@ -1,0 +1,16 @@
+{
+  "name": "@gridshare/shared-types",
+  "version": "0.1.0",
+  "description": "Shared TypeScript type definitions for GridShare",
+  "main": "node.d.ts",
+  "types": "./node.d.ts",
+  "files": [
+    "node.ts",
+    "task.ts",
+    "points.ts",
+    "node.d.ts",
+    "task.d.ts",
+    "points.d.ts"
+  ],
+  "license": "Apache-2.0"
+}

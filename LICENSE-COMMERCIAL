@@ -1,0 +1,54 @@
+# GridShare Commercial License Agreement
+
+Version 1.0 | Effective Date: 2026-05-17
+
+## 1. Grant of License
+
+Subject to the terms and conditions of this Agreement, the Licensor grants the Licensee a non-exclusive, worldwide, non-transferable (except as permitted below) license to:
+
+- Use the GridShare software for commercial purposes
+- Modify and adapt the software for internal commercial use
+- Distribute the software as part of a commercial product or service
+
+## 2. Definitions
+
+- **"Commercial Use"** means any use of the Software that is primarily intended for or directed toward commercial advantage or monetary compensation. This includes, but is not limited to:
+  - Using the Software in a commercial SaaS product
+  - Integrating the Software into a product that is sold or licensed
+  - Using the Software to provide paid computing services
+  - Using the Software within a for-profit organization for business operations
+
+- **"Non-Commercial Use"** means personal, educational, or research use that is not primarily intended for commercial advantage.
+
+## 3. License Restrictions
+
+Without prior written consent from the Licensor, the Licensee shall not:
+
+- sublicense, sell, or lease the Software to third parties
+- remove or alter any proprietary notices in the Software
+- use the Licensor's trademarks, trade names, or logos without permission
+
+## 4. Open Source Alternative
+
+For non-commercial use, this software is available under the GNU Affero General Public License v3.0 (AGPL-3.0). Commercial users who prefer not to obtain this commercial license may use the Software under the AGPL-3.0 terms, provided they comply with all obligations of that license, including making source code available.
+
+## 5. Support and Updates
+
+This license does not include technical support or updates. Support and maintenance may be obtained through a separate agreement.
+
+## 6. Disclaimer of Warranties
+
+THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+## 7. Limitation of Liability
+
+IN NO EVENT SHALL THE LICENSOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OF THIS SOFTWARE.
+
+## 8. Termination
+
+This license terminates automatically if the Licensee breaches any of its terms.
+
+## 9. Contact
+
+For commercial licensing inquiries, please contact:
+- GitHub: https://github.com/andykoko
